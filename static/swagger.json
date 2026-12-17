@@ -1,0 +1,112 @@
+
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Customer Support System API",
+    "description": "API documentation for managing customer support tickets",
+    "version": "1.0.0"
+  },
+  "host": "127.0.0.1:5000",
+  "basePath": "/",
+  "schemes": ["http"],
+  "consumes": ["application/json"],
+  "produces": ["application/json"],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "type": "apiKey",
+      "name": "x-api-key",
+      "in": "header"
+    }
+  },
+  "security": [
+    {
+      "ApiKeyAuth": []
+    }
+  ],
+  "paths": {
+    "/tickets": {
+      "get": {
+        "summary": "Get all tickets",
+        "responses": {
+          "200": {
+            "description": "Tickets retrieved successfully"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a ticket",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "customer_name": {
+                  "type": "string"
+                },
+                "issue": {
+                  "type": "string"
+                }
+              },
+              "required": ["customer_name", "issue"]
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Ticket created"
+          },
+          "400": {
+            "description": "Invalid input"
+          }
+        }
+      }
+    },
+    "/tickets/{ticket_id}": {
+      "parameters": [
+        {
+          "name": "ticket_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "get": {
+        "summary": "Search ticket by ID",
+        "responses": {
+          "200": {
+            "description": "Ticket found"
+          },
+          "404": {
+            "description": "Ticket not found"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update ticket",
+        "responses": {
+          "200": {
+            "description": "Ticket updated"
+          },
+          "404": {
+            "description": "Ticket not found"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete ticket",
+        "responses": {
+          "200": {
+            "description": "Ticket deleted"
+          },
+          "404": {
+            "description": "Ticket not found"
+          }
+        }
+      }
+    }
+  }
+}
+
