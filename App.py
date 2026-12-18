@@ -245,9 +245,21 @@ def create_ticket():
     customer_name = data.get('customer_name')
     issue = data.get('issue')
 
+    # # Validate required fields
+    # if not customer_name or not issue:
+    #     return jsonify({"error": "Customer name and issue are required"}), 400
+
     # Validate required fields
     if not customer_name or not issue:
         return jsonify({"error": "Customer name and issue are required"}), 400
+
+    # Validate data types
+    if not isinstance(customer_name, str) or not isinstance(issue, str):
+       return jsonify({"error": "Customer name and issue must be text"}), 400
+
+  # Validate empty spaces
+    if not customer_name.strip() or not issue.strip():
+       return jsonify({"error": "Fields cannot contain only spaces"}), 400
 
     # Generate ticket ID
     import uuid
