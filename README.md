@@ -41,3 +41,36 @@ SQLite is used to store customer support ticket information.
 ## Project Purpose
 
 This project is developed to practise REST API development, API testing concepts, request validation, and SQL database integration.
+
+
+
+## API Testing
+
+API testing was performed using Postman.
+
+### Testing Coverage
+
+- Create Ticket (POST)
+- Get All Tickets (GET)
+- Get Ticket by ID (GET)
+- Update Ticket (PUT)
+- Delete Ticket (DELETE)
+- API Key Authentication
+- Invalid API Key Testing
+- Missing Required Fields
+- Invalid Data Type Validation
+- Invalid JSON Testing
+
+### Automated Testing
+
+Postman JavaScript assertions were used to validate:
+- HTTP status codes
+- JSON responses
+- Ticket creation responses
+- Authentication and validation errors
+
+### Postman Collection
+
+The Postman collection is available in the project root:
+
+`Customer Support Ticket Management API.postman_collection.json`
